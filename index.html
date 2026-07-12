@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بيانات اللاعبين</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma}body{margin:0;background:#FFD400;overflow:hidden}
+.bg{position:fixed;inset:0}.x{position:absolute;color:#000;opacity:.18;animation:m 10s linear infinite}
+@keyframes m{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-120vh) rotate(360deg)}}
+.c{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:25px;border-radius:16px;box-shadow:0 0 20px #0003;width:min(420px,90vw)}
+input,button{width:100%;padding:12px;margin-top:10px}button{background:#000;color:#fff;border:0}
+.card{margin-top:15px;background:#fff8d0;padding:12px;border-radius:10px;line-height:2}
+</style></head><body><div class="bg" id="bg"></div>
+<div class="c"><h2>ادخل رقم الجوال</h2><input id="p"><button onclick="s()">بحث</button><div id="r"></div></div>
+<script>
+for(let i=0;i<120;i++){let d=document.createElement('div');d.className='x';d.textContent='X';d.style.left=Math.random()*100+'%';d.style.fontSize=(20+Math.random()*50)+'px';d.style.animationDuration=(6+Math.random()*10)+'s';document.getElementById('bg').appendChild(d);}
+const players={
+"01010841855":"<div class='card'><b>الاسم:</b> فراس فرح<br><b>السكن:</b> جاردينيا<br><b>رقم اللاعب:</b> 8<br><b>تاريخ بدء الموسم:</b> 26/7<br><b>تاريخ الميلاد:</b> 2008<br><b>الرقم التسلسلي:</b>2068758969<br><b>الراتب:</b>5 مليون شهرياً<br><b>العملة:</b>الدولار الأمريكي</div>",
+"01063501433":"<div class='card'><b>الاسم:</b> يوسف عمر أبو عياد<br><b>العمر:</b>18 سنة<br><b>الرقم التسلسلي:</b>20292928<br><b>الراتب:</b>7 مليون دولار<br><b>العملة:</b>دولار أجنبي</div>",
+"010022376704":"<div class='card'><b>الاسم:</b> راغب أبو شعبان<br><b>العمر:</b>18 سنة<br><b>الرقم التسلسلي:</b>20292828288<br><b>الراتب:</b>2 مليون دولار<br><b>العملة:</b>دولار أجنبي</div>",
+"01093453312":"<div class='card'><b>الاسم:</b>مأمون سعيد الأغا<br><b>العمر:</b>17 سنة<br><b>المواليد:</b>2009<br><b>الرقم التسلسلي:</b>20288292<br><b>الراتب:</b>9 مليون دولار<br><b>العملة:</b>دولار أجنبي</div>"
+};
+function s(){let p=document.getElementById('p').value.trim();document.getElementById('r').innerHTML=players[p]||"<p style='color:red'>الرقم غير موجود</p>";}
+</script></body></html>
